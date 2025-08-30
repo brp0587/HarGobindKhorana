@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang-key="page_title">Har Gobind Khorana: Pioneer of Genetics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Application Structure Plan: A single-page dashboard structure was chosen to provide a dynamic, non-linear overview of Dr. Har Gobind Khorana's legacy. This design logically segments his life and work into thematic sections: Key Contributions, a Timeline, and a Broader Legacy section. This architecture allows users to explore his impact through a well-structured narrative that highlights his core ideas and achievements. The primary interaction is a multilingual switcher, ensuring the dashboard is accessible to a wide audience. -->
+    <!-- Visualization & Content Choices:
+        - Content Info: Key contributions to genetics and molecular biology, particularly the Nobel Prize. Goal: To clearly explain his pivotal role. Viz/Presentation Method: The contributions are presented in distinct, styled cards with icons. Justification: Cards are effective for breaking down complex ideas into digestible chunks. Library/Method: HTML/Tailwind CSS.
+        - Content Info: Key life and career events. Goal: To present his journey chronologically. Viz/Presentation Method: A vertical timeline built with HTML/CSS. Interaction: The user scrolls to navigate the timeline. Justification: A timeline is a universally understood format for displaying chronological information. Library/Method: HTML/Tailwind CSS.
+        - All content is updated dynamically by a multilingual switcher to create a seamless user experience.
+    -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff;
+            color: #1e293b;
+        }
+        .nav-btn.active {
+            background-color: #0c4a6e;
+            color: #ffffff;
+        }
+        .concept-card {
+            background-color: #e0f2fe;
+            border-left: 5px solid #0c4a6e;
+        }
+        .timeline-item {
+            border-left: 3px solid #0c4a6e;
+        }
+        .timeline-dot {
+            background-color: #0c4a6e;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 md:px-6 py-4 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold text-[#1e293b]" data-lang-key="title_header">Har Gobind Khorana: A Legacy</h1>
+            </div>
+            <div class="mt-2 md:mt-0 flex items-center space-x-2 bg-[#e0f2fe] p-1 rounded-full">
+                <button id="lang-en" class="nav-btn px-4 py-2 text-sm font-semibold rounded-full active transition-all duration-300">English</button>
+                <button id="lang-hi" class="nav-btn px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300">हिन्दी</button>
+                <button id="lang-gu" class="nav-btn px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300">ગુજરાતી</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 md:px-6 py-8 md:py-12">
+        <section id="intro" class="mb-12 md:mb-16 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4" data-lang-key="hero_title">Pioneer of Genetics</h2>
+            <p class="text-lg md:text-xl text-gray-700 max-w-4xl mx-auto mt-4" data-lang-key="hero_subtitle">A tribute to the molecular biologist who shared the 1968 Nobel Prize for his groundbreaking work on the genetic code. His work laid the foundation for modern genetic engineering.</p>
+        </section>
+
+        <section id="key-concepts" class="mb-12">
+            <h3 class="text-3xl font-semibold text-center mb-6" data-lang-key="contributions_title">Key Contributions</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="concept-card p-6 rounded-lg shadow-md">
+                    <div class="text-4xl text-[#0c4a6e] mb-4"><i class="fas fa-microscope"></i></div>
+                    <h4 class="text-2xl font-bold mb-2" data-lang-key="nobel_prize_title">Nobel Prize for the Genetic Code</h4>
+                    <p class="mb-4 text-gray-700" data-lang-key="nobel_prize_desc">Dr. Khorana was awarded the Nobel Prize in Physiology or Medicine in 1968 for his interpretation of the **genetic code** and its function in protein synthesis. This work was a monumental step in understanding how DNA directs the formation of proteins, the building blocks of life.</p>
+                </div>
+                <div class="concept-card p-6 rounded-lg shadow-md">
+                    <div class="text-4xl text-[#0c4a6e] mb-4"><i class="fas fa-dna"></i></div>
+                    <h4 class="text-2xl font-bold mb-2" data-lang-key="synthetic_dna_title">Synthesis of a Gene</h4>
+                    <p class="mb-4 text-gray-700" data-lang-key="synthetic_dna_desc">Building on his Nobel-winning research, Khorana's team made history by synthesizing the first artificial gene in 1970. This achievement proved that the genetic code could be created outside of a living organism, paving the way for the field of **synthetic biology**.</p>
+                </div>
+                <div class="concept-card p-6 rounded-lg shadow-md">
+                    <div class="text-4xl text-[#0c4a6e] mb-4"><i class="fas fa-award"></i></div>
+                    <h4 class="text-2xl font-bold mb-2" data-lang-key="academic_career_title">Pioneering Academic Career</h4>
+                    <p class="mb-4 text-gray-700" data-lang-key="academic_career_desc">After his studies, Khorana pursued a distinguished academic career, working at the University of British Columbia, the University of Wisconsin-Madison, and later at the Massachusetts Institute of Technology (MIT). His lab was a hub of innovation, attracting and training a new generation of scientists.</p>
+                </div>
+                <div class="concept-card p-6 rounded-lg shadow-md">
+                    <div class="text-4xl text-[#0c4a6e] mb-4"><i class="fas fa-flask"></i></div>
+                    <h4 class="text-2xl font-bold mb-2" data-lang-key="research_impact_title">Lasting Scientific Impact</h4>
+                    <p class="mb-4 text-gray-700" data-lang-key="research_impact_desc">Khorana’s research was fundamental to the development of biotechnology and gene therapy. His work helped explain how genes function and enabled scientists to manipulate them, leading to major advances in medicine and agriculture. His legacy endures in labs around the world.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline" class="mb-12">
+            <h3 class="text-3xl font-semibold text-center mb-8" data-lang-key="timeline_title">Life and Career Timeline</h3>
+            <div class="relative max-w-2xl mx-auto">
+                <div class="timeline-item pl-8 pb-8">
+                    <div class="timeline-dot absolute w-4 h-4 rounded-full -left-2 mt-1"></div>
+                    <p class="font-bold text-lg" data-lang-key="timeline_1922_title">1922 - Birth</p>
+                    <p class="text-gray-700" data-lang-key="timeline_1922_desc">Born in a village in British India (now Pakistan).</p>
+                </div>
+                <div class="timeline-item pl-8 pb-8">
+                    <div class="timeline-dot absolute w-4 h-4 rounded-full -left-2 mt-1"></div>
+                    <p class="font-bold text-lg" data-lang-key="timeline_1945_title">1945 - Indian Studies</p>
+                    <p class="text-gray-700" data-lang-key="timeline_1945_desc">Received his M.Sc. from Punjab University in Lahore.</p>
+                </div>
+                <div class="timeline-item pl-8 pb-8">
+                    <div class="timeline-dot absolute w-4 h-4 rounded-full -left-2 mt-1"></div>
+                    <p class="font-bold text-lg" data-lang-key="timeline_1948_title">1948 - Ph.D. in England</p>
+                    <p class="text-gray-700" data-lang-key="timeline_1948_desc">Earned his Ph.D. from the University of Liverpool.</p>
+                </div>
+                <div class="timeline-item pl-8 pb-8">
+                    <div class="timeline-dot absolute w-4 h-4 rounded-full -left-2 mt-1"></div>
+                    <p class="font-bold text-lg" data-lang-key="timeline_1968_title">1968 - Nobel Prize</p>
+                    <p class="text-gray-700" data-lang-key="timeline_1968_desc">Received the Nobel Prize in Physiology or Medicine for his research on the genetic code.</p>
+                </div>
+                <div class="timeline-item pl-8 pb-8">
+                    <div class="timeline-dot absolute w-4 h-4 rounded-full -left-2 mt-1"></div>
+                    <p class="font-bold text-lg" data-lang-key="timeline_1970_title">1970 - Synthetic Gene</p>
+                    <p class="text-gray-700" data-lang-key="timeline_1970_desc">Successfully synthesized the first artificial gene, a major scientific breakthrough.</p>
+                </div>
+                <div class="timeline-item pl-8">
+                    <div class="timeline-dot absolute w-4 h-4 rounded-full -left-2 mt-1"></div>
+                    <p class="font-bold text-lg" data-lang-key="timeline_2011_title">2011 - Demise</p>
+                    <p class="text-gray-700" data-lang-key="timeline_2011_desc">Passed away in Concord, Massachusetts, at the age of 89.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 mt-12 border-t border-gray-200 bg-white">
+        <p class="text-gray-600" data-lang-key="footer_text">An interactive tribute to the life and work of Har Gobind Khorana.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                page_title: "Har Gobind Khorana: Pioneer of Genetics",
+                title_header: "Har Gobind Khorana: A Legacy",
+                hero_title: "Pioneer of Genetics",
+                hero_subtitle: "A tribute to the molecular biologist who shared the 1968 Nobel Prize for his groundbreaking work on the genetic code. His work laid the foundation for modern genetic engineering.",
+                contributions_title: "Key Contributions",
+                nobel_prize_title: "Nobel Prize for the Genetic Code",
+                nobel_prize_desc: "Dr. Khorana was awarded the Nobel Prize in Physiology or Medicine in 1968 for his interpretation of the genetic code and its function in protein synthesis. This work was a monumental step in understanding how DNA directs the formation of proteins, the building blocks of life.",
+                synthetic_dna_title: "Synthesis of a Gene",
+                synthetic_dna_desc: "Building on his Nobel-winning research, Khorana's team made history by synthesizing the first artificial gene in 1970. This achievement proved that the genetic code could be created outside of a living organism, paving the way for the field of synthetic biology.",
+                academic_career_title: "Pioneering Academic Career",
+                academic_career_desc: "After his studies, Khorana pursued a distinguished academic career, working at the University of British Columbia, the University of Wisconsin-Madison, and later at the Massachusetts Institute of Technology (MIT). His lab was a hub of innovation, attracting and training a new generation of scientists.",
+                research_impact_title: "Lasting Scientific Impact",
+                research_impact_desc: "Khorana’s research was fundamental to the development of biotechnology and gene therapy. His work helped explain how genes function and enabled scientists to manipulate them, leading to major advances in medicine and agriculture. His legacy endures in labs around the world.",
+                timeline_title: "Life and Career Timeline",
+                timeline_1922_title: "1922 - Birth",
+                timeline_1922_desc: "Born in a village in British India (now Pakistan).",
+                timeline_1945_title: "1945 - Indian Studies",
+                timeline_1945_desc: "Received his M.Sc. from Punjab University in Lahore.",
+                timeline_1948_title: "1948 - Ph.D. in England",
+                timeline_1948_desc: "Earned his Ph.D. from the University of Liverpool.",
+                timeline_1968_title: "1968 - Nobel Prize",
+                timeline_1968_desc: "Received the Nobel Prize in Physiology or Medicine for his research on the genetic code.",
+                timeline_1970_title: "1970 - Synthetic Gene",
+                timeline_1970_desc: "Successfully synthesized the first artificial gene, a major scientific breakthrough.",
+                timeline_2011_title: "2011 - Demise",
+                timeline_2011_desc: "Passed away in Concord, Massachusetts, at the age of 89.",
+                footer_text: "An interactive tribute to the life and work of Har Gobind Khorana."
+            },
+            hi: {
+                page_title: "हर गोबिंद खुराना: आनुवंशिकी के अग्रदूत",
+                title_header: "हर गोबिंद खुराना: एक विरासत",
+                hero_title: "आनुवंशिकी के अग्रदूत",
+                hero_subtitle: "आणविक जीवविज्ञानी को श्रद्धांजलि, जिन्होंने आनुवंशिक कोड पर अपने अभूतपूर्व कार्य के लिए 1968 का नोबेल पुरस्कार साझा किया। उनके कार्य ने आधुनिक आनुवंशिक इंजीनियरिंग की नींव रखी।",
+                contributions_title: "मुख्य योगदान",
+                nobel_prize_title: "आनुवंशिक कोड के लिए नोबेल पुरस्कार",
+                nobel_prize_desc: "डॉ. खुराना को आनुवंशिक कोड की व्याख्या और प्रोटीन संश्लेषण में इसके कार्य के लिए 1968 में फिजियोलॉजी या मेडिसिन में नोबेल पुरस्कार से सम्मानित किया गया था। यह कार्य यह समझने में एक स्मारकीय कदम था कि डीएनए जीवन के निर्माण खंड, प्रोटीन के निर्माण को कैसे निर्देशित करता है।",
+                synthetic_dna_title: "एक जीन का संश्लेषण",
+                synthetic_dna_desc: "अपने नोबेल-विजेता शोध पर आधारित, खुराना की टीम ने 1970 में पहले कृत्रिम जीन का संश्लेषण करके इतिहास रच दिया। इस उपलब्धि ने यह साबित कर दिया कि आनुवंशिक कोड को एक जीवित जीव के बाहर बनाया जा सकता है, जिससे सिंथेटिक बायोलॉजी के क्षेत्र का मार्ग प्रशस्त हुआ।",
+                academic_career_title: "अग्रणी शैक्षणिक करियर",
+                academic_career_desc: "अपनी पढ़ाई के बाद, खुराना ने एक प्रतिष्ठित शैक्षणिक करियर बनाया, उन्होंने ब्रिटिश कोलंबिया विश्वविद्यालय, विस्कॉन्सिन-मैडिसन विश्वविद्यालय और बाद में मैसाचुसेट्स इंस्टीट्यूट ऑफ टेक्नोलॉजी (MIT) में काम किया। उनकी प्रयोगशाला नवाचार का केंद्र थी, जिसने वैज्ञानिकों की एक नई पीढ़ी को आकर्षित और प्रशिक्षित किया।",
+                research_impact_title: "स्थायी वैज्ञानिक प्रभाव",
+                research_impact_desc: "खुराना का शोध जैव प्रौद्योगिकी और जीन थेरेपी के विकास के लिए मौलिक था। उनके काम ने यह समझाने में मदद की कि जीन कैसे कार्य करते हैं और वैज्ञानिकों को उनमें हेरफेर करने में सक्षम बनाया, जिससे चिकित्सा और कृषि मेंA प्रमुख प्रगति हुई। उनकी विरासत दुनिया भर की प्रयोगशालाओं में कायम है।",
+                timeline_title: "जीवन और करियर की समयरेखा",
+                timeline_1922_title: "१९२२ - जन्म",
+                timeline_1922_desc: "ब्रिटिश भारत (अब पाकिस्तान) के एक गाँव में जन्म।",
+                timeline_1945_title: "१९४५ - भारतीय अध्ययन",
+                timeline_1945_desc: "लाहौर में पंजाब विश्वविद्यालय से एम.एससी. की उपाधि प्राप्त की।",
+                timeline_1948_title: "१९४८ - इंग्लैंड में पीएच.डी.",
+                timeline_1948_desc: "लिवरपूल विश्वविद्यालय से पीएच.डी. की उपाधि प्राप्त की।",
+                timeline_1968_title: "१९६८ - नोबेल पुरस्कार",
+                timeline_1968_desc: "आनुवंशिक कोड पर अपने शोध के लिए फिजियोलॉजी या मेडिसिन में नोबेल पुरस्कार प्राप्त किया।",
+                timeline_1970_title: "१९७० - सिंथेटिक जीन",
+                timeline_1970_desc: "पहले कृत्रिम जीन का सफलतापूर्वक संश्लेषण किया, जो एक बड़ी वैज्ञानिक सफलता थी।",
+                timeline_2011_title: "२०११ - निधन",
+                timeline_2011_desc: "89 वर्ष की आयु में कॉनकॉर्ड, मैसाचुसेट्स में निधन।",
+                footer_text: "हर गोबिंद खुराना के जीवन और कार्य को एक इंटरैक्टिव श्रद्धांजलि।"
+            },
+            gu: {
+                page_title: "હર ગોબિંદ ખુરાના: જિનેટિક્સના અગ્રદૂત",
+                title_header: "હર ગોબિંદ ખુરાના: એક વારસો",
+                hero_title: "જિનેટિક્સના અગ્રદૂત",
+                hero_subtitle: "આણ્વિક જીવવિજ્ઞાનીને શ્રદ્ધાંજલિ, જેમણે જિનેટિક કોડ પર તેમના ક્રાંતિકારી કાર્ય માટે 1968નો નોબેલ પુરસ્કાર મેળવ્યો હતો. તેમના કાર્યે આધુનિક જિનેટિક એન્જિનિયરિંગનો પાયો નાખ્યો.",
+                contributions_title: "મુખ્ય યોગદાન",
+                nobel_prize_title: "જિનેટિક કોડ માટે નોબેલ પુરસ્કાર",
+                nobel_prize_desc: "ડો. ખુરાનાને જિનેટિક કોડની સમજ અને પ્રોટીન સંશ્લેષણમાં તેના કાર્ય માટે 1968માં ફિઝિયોલોજી અથવા મેડિસિનમાં નોબેલ પુરસ્કારથી સન્માનિત કરવામાં આવ્યા હતા. આ કાર્ય ડીએનએ જીવનના નિર્માણ બ્લોક્સ, પ્રોટીનનું નિર્માણ કેવી રીતે કરે છે તે સમજવા માટે એક સ્મારકીય પગલું હતું.",
+                synthetic_dna_title: "એક જીનનું સંશ્લેષણ",
+                synthetic_dna_desc: "તેમના નોબેલ-વિજેતા સંશોધન પર આધારિત, ખુરાનાની ટીમે 1970માં પ્રથમ કૃત્રિમ જીનનું સંશ્લેષણ કરીને ઇતિહાસ રચ્યો. આ સિદ્ધિએ સાબિત કર્યું કે જિનેટિક કોડને જીવંત જીવની બહાર બનાવી શકાય છે, જેણે સિન્થેટિક બાયોલોજીના ક્ષેત્ર માટે માર્ગ મોકળો કર્યો.",
+                academic_career_title: "અગ્રણી શૈક્ષણિક કારકિર્દી",
+                academic_career_desc: "તેમના અભ્યાસ પછી, ખુરાનાએ એક પ્રતિષ્ઠિત શૈક્ષણિક કારકિર્દી બનાવી, તેમણે બ્રિટિશ કોલંબિયા યુનિવર્સિટી, વિસ્કોન્સિન-મેડિસન યુનિવર્સિટી અને પછીથી મેસેચ્યુસેટ્સ ઇન્સ્ટિટ્યૂટ ઓફ ટેકનોલોજી (MIT)માં કામ કર્યું. તેમની પ્રયોગશાળા નવીનતાનું કેન્દ્ર હતું, જેણે વૈજ્ઞાનિકોની નવી પેઢીને આકર્ષિત અને તાલીમ આપી.",
+                research_impact_title: "સ્થાયી વૈજ્ઞાનિક પ્રભાવ",
+                research_impact_desc: "ખુરાનાનું સંશોધન બાયોટેકનોલોજી અને જીન થેરાપીના વિકાસ માટે પાયાનું હતું. તેમના કાર્યે જીન કેવી રીતે કાર્ય કરે છે તે સમજાવવામાં મદદ કરી અને વૈજ્ઞાનિકોને તેમાં હેરફેર કરવા સક્ષમ બનાવ્યા, જેણે દવા અને કૃષિમાં મોટી પ્રગતિ લાવી. તેમનો વારસો વિશ્વભરની પ્રયોગશાળાઓમાં જીવંત છે.",
+                timeline_title: "જીવન અને કારકિર્દીની સમયરેખા",
+                timeline_1922_title: "1922 - જન્મ",
+                timeline_1922_desc: "બ્રિટિશ ભારતના એક ગામમાં (હવે પાકિસ્તાન) જન્મ.",
+                timeline_1945_title: "1945 - ભારતીય અભ્યાસ",
+                timeline_1945_desc: "લાહોરની પંજાબ યુનિવર્સિટીમાંથી એમ.એસ.સી.ની ડિગ્રી મેળવી.",
+                timeline_1948_title: "1948 - ઇંગ્લેન્ડમાં પીએચ.ડી.",
+                timeline_1948_desc: "લિવરપૂલ યુનિવર્સિટીમાંથી પીએચ.ડી.ની ડિગ્રી મેળવી.",
+                timeline_1968_title: "1968 - નોબેલ પુરસ્કાર",
+                timeline_1968_desc: "જિનેટિક કોડ પરના તેમના સંશોધન માટે ફિઝિયોલોજી અથવા મેડિસિનમાં નોબેલ પુરસ્કાર મેળવ્યો.",
+                timeline_1970_title: "1970 - કૃત્રિમ જીન",
+                timeline_1970_desc: "પ્રથમ કૃત્રિમ જીનનું સફળતાપૂર્વક સંશ્લેષણ કર્યું, જે એક મોટી વૈજ્ઞાનિક પ્રગતિ હતી.",
+                timeline_2011_title: "2011 - અવસાન",
+                timeline_2011_desc: "89 વર્ષની ઉંમરે કોનકોર્ડ, મેસેચ્યુસેટ્સમાં અવસાન થયું.",
+                footer_text: "હર ગોબિંદ ખુરાનાના જીવન અને કાર્યને એક ઇન્ટરએક્ટિવ શ્રદ્ધાંજલિ."
+            }
+        };
+
+        function changeLanguage(lang) {
+            document.querySelectorAll('[data-lang-key]').forEach(el => {
+                const key = el.getAttribute('data-lang-key');
+                const translation = translations[lang][key] || translations['en'][key];
+                el.innerHTML = translation;
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`#lang-${lang}`).classList.add('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('lang-en').addEventListener('click', () => changeLanguage('en'));
+            document.getElementById('lang-hi').addEventListener('click', () => changeLanguage('hi'));
+            document.getElementById('lang-gu').addEventListener('click', () => changeLanguage('gu'));
+            changeLanguage('en');
+        });
+    </script>
+</body>
+</html>
